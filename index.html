@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的 2026 年度回顾｜一个月一个月放照片 直接变短片</title>
+<meta name="description" content="一个月一个月放进你 2026 年的照片，字卡、转场都帮你做好，按一下就下载直式短片。免费、不用登入、照片不上传。">
+<style>
+:root{--coffee:#2B2118;--coffee2:#221A14;--coffee3:#1A0F09;--cream:#F5EDE2;--yellow:#FFD848;--terra:#D97757;--muted:rgba(245,237,226,.62);--line:rgba(245,237,226,.14);--card:rgba(245,237,226,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:linear-gradient(180deg,var(--coffee) 0%,var(--coffee2) 55%,var(--coffee3) 100%) fixed;color:var(--cream);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.55;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 90px)}
+.wrap{max-width:1100px;margin:0 auto;padding:26px 16px}
+header{padding:14px 0 24px}
+.tag{display:inline-block;background:var(--yellow);color:var(--coffee);font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(32px,7vw,54px);font-weight:900;line-height:1.15;margin:14px 0 10px}
+h1 b{color:var(--yellow)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.steps span{font-size:14px;background:rgba(245,237,226,.08);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.steps b{color:var(--yellow)}
+.privacy{margin-top:12px;font-size:14px}
+.privacy i{font-style:normal;color:var(--yellow)}
+.grid{display:grid;gap:20px}
+@media(min-width:920px){.grid{grid-template-columns:1fr 360px;align-items:start}.side{position:sticky;top:16px}}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+h2{font-size:19px;font-weight:900;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+h2 .n{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--coffee);display:grid;place-items:center;font-size:15px;flex:none}
+.btn{appearance:none;border:0;border-radius:14px;font:inherit;font-weight:900;cursor:pointer;padding:13px 18px;font-size:16px;transition:transform .1s,opacity .2s;text-decoration:none;display:inline-block;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--yellow);color:var(--coffee)}
+.btn.g{background:rgba(245,237,226,.1);color:var(--cream);border:1px solid var(--line)}
+.btn.big{width:100%;font-size:18px;padding:16px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.small{font-size:13px;color:var(--muted)}
+.quick{border:2px dashed rgba(255,216,72,.5);border-radius:18px;padding:16px;text-align:center;margin-bottom:14px;cursor:pointer}
+.quick.on{background:rgba(255,216,72,.07)}
+.quick strong{display:block;font-size:17px}
+.months{display:grid;gap:10px}
+@media(min-width:620px){.months{grid-template-columns:1fr 1fr}}
+.mo{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+.mo.has{border-color:rgba(255,216,72,.45)}
+.mo .hd{display:flex;align-items:center;gap:10px}
+.mo .nm{font-size:20px;font-weight:900}
+.mo .en{font-size:12px;color:var(--yellow);font-weight:900;letter-spacing:.08em}
+.mo .ct{font-size:13px;color:var(--muted);margin-left:auto}
+.mo .add{border:1px solid rgba(255,216,72,.6);background:transparent;color:var(--yellow);font:inherit;font-weight:900;font-size:14px;border-radius:10px;padding:6px 12px;cursor:pointer}
+.strip{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:thin}
+.strip:empty{display:none}
+.th{position:relative;flex:none;width:84px;height:112px;border-radius:10px;overflow:hidden;background:#000}
+.th canvas{width:100%;height:100%;display:block}
+.th .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;background:linear-gradient(transparent,rgba(0,0,0,.8));padding:10px 3px 3px}
+.th button{border:0;background:rgba(245,237,226,.92);color:var(--coffee);width:24px;height:24px;border-radius:7px;font-weight:900;font-size:13px;cursor:pointer;line-height:1}
+.th button.x{background:rgba(217,119,87,.95);color:#fff}
+.th select{position:absolute;top:3px;left:3px;right:3px;font:inherit;font-size:11px;font-weight:900;border:0;border-radius:6px;background:rgba(255,216,72,.95);color:var(--coffee);padding:2px}
+.prev{display:flex;flex-direction:column;align-items:center;gap:12px}
+.prev canvas{width:100%;max-width:290px;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1px solid var(--line)}
+.bar{width:100%;height:10px;background:rgba(245,237,226,.12);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .15s}
+.msg{font-size:14px;color:var(--muted);text-align:center;min-height:21px}
+.msg.err{color:var(--terra)}
+.done{display:none;width:100%;gap:10px;flex-direction:column}
+.done.show{display:flex}
+#mbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);background:rgba(26,15,9,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none;z-index:9}
+#mbar.show{display:block}
+@media(min-width:920px){#mbar{display:none!important}}
+footer{margin-top:28px;text-align:center;font-size:13px;color:var(--muted)}
+footer b{color:var(--yellow)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">2026 年度回顾</span>
+    <h1>一个月一个月<br>放进你的 <b>2026</b></h1>
+    <div class="steps"><span><b>1</b> 在对应的月份放照片</span><span><b>2</b> 字卡 转场都帮你做好</span><span><b>3</b> 按一下直接下载</span></div>
+    <p class="privacy"><i>●</i> 免费 不用登入 照片只在你自己的手机／电脑处理 不会上传</p>
+  </header>
+
+  <div class="grid">
+    <section>
+      <h2><span class="n">1</span>每个月放照片</h2>
+      <div class="quick" id="quick" role="button" tabindex="0">
+        <strong>📷 一次全部选进来，自动分月份</strong>
+        <span class="small">照日期自动放进对的月份，放错了可以在照片上改月份</span>
+      </div>
+      <div class="months" id="months"></div>
+      <p class="small" style="margin-top:10px">没放照片的月份会自动跳过。照片多也没关系，全部都会放（照片越多，每张闪得越快），最多 400 张。</p>
+      <input type="file" id="fileAll" accept="image/*" multiple hidden>
+      <input type="file" id="fileOne" accept="image/*" multiple hidden>
+    </section>
+
+    <div class="side">
+      <section class="prev">
+        <h2 style="align-self:flex-start"><span class="n">2</span>预览、下载</h2>
+        <canvas id="pv" width="540" height="960"></canvas>
+        <button class="btn g" id="play" disabled>▶ 预览</button>
+        <button class="btn y big" id="exp" disabled>⬇ 做成影片</button>
+        <div class="bar"><i id="barI"></i></div>
+        <p class="msg" id="msg">先放几张照片</p>
+        <div class="done" id="done">
+          <a class="btn y" id="dl" download="我的2026.mp4">⬇ 下载影片</a>
+          <button class="btn g" id="share" hidden>存到手机／分享</button>
+          <video id="out" controls playsinline style="width:100%;max-width:290px;border-radius:14px;align-self:center"></video>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div id="mbar"><button class="btn y big" id="mexp">⬇ 做成影片</button></div>
+  <footer>made by <b>@genai.jeffrey</b> · 带你一起搞懂 AI</footer>
+</div>
+
+<script>
+"use strict";
+const W = 1080, H = 1920, FPS = 30, YEAR = "2026";
+/* 影片的底色：中性、谁都适用（不用 Jeffrey 的品牌色）。网址 ?bg=ink / navy / forest 可以换 */
+const THEMES = {
+  ink:    { name: "墨黑",   top: "#1E1F24", mid: "#141519", bot: "#0A0A0C" },
+  navy:   { name: "午夜蓝", top: "#1C2A44", mid: "#121C30", bot: "#080E1A" },
+  forest: { name: "森林绿", top: "#1C2E26", mid: "#121F19", bot: "#08110D" },
+};
+const TH = THEMES[new URLSearchParams(location.search).get("bg")] || THEMES.ink;
+const WHITE = "#FFFFFF", FRAME = "#FBFAF8", INK = "#1E1F24";
+const FONT = (px, w = 900) => `${w} ${px}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif`;
+const ZH = ["一月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"];
+const EN = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+const MAX_ALL = 400;
+const $ = (id) => document.getElementById(id);
+const months = Array.from({ length: 12 }, () => []);
+let uid = 0;
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeIn = (t) => Math.pow(clamp(t, 0, 1), 3);
+const easeInOut = (t) => { t = clamp(t, 0, 1); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const easeBack = (t, c1 = 1.5) => { t = clamp(t, 0, 1); const c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+function rand(seed) { const x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); }
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+
+/* ========= 读照片日期（JPEG 的 EXIF，只在本机读） ========= */
+async function photoMonth(file) {
+  try {
+    const buf = new DataView(await file.slice(0, 256 * 1024).arrayBuffer());
+    if (buf.getUint16(0) !== 0xFFD8) throw 0;
+    let o = 2;
+    while (o + 4 < buf.byteLength) {
+      const mk = buf.getUint16(o), len = buf.getUint16(o + 2);
+      if (mk === 0xFFE1 && buf.getUint32(o + 4) === 0x45786966) {
+        const t = o + 10, le = buf.getUint16(t) === 0x4949;
+        const g16 = (p) => buf.getUint16(t + p, le), g32 = (p) => buf.getUint32(t + p, le);
+        const readStr = (p, n) => { let s = ""; for (let i = 0; i < n; i++) { const c = buf.getUint8(t + p + i); if (!c) break; s += String.fromCharCode(c); } return s; };
+        const scan = (ifd, want) => { const n = g16(ifd); for (let i = 0; i < n; i++) { const e = ifd + 2 + i * 12; if (g16(e) === want) return e; } return -1; };
+        const ifd0 = g32(4);
+        let date = "";
+        const ex = scan(ifd0, 0x8769);
+        if (ex >= 0) { const d = scan(g32(ex + 8), 0x9003); if (d >= 0) date = readStr(g32(d + 8), 19); }
+        if (!date) { const d = scan(ifd0, 0x0132); if (d >= 0) date = readStr(g32(d + 8), 19); }
+        const m = /^\d{4}:(\d{2}):/.exec(date);
+        if (m) return clamp(+m[1] - 1, 0, 11);
+        break;
+      }
+      if ((mk & 0xFF00) !== 0xFF00) break;
+      o += 2 + len;
+    }
+  } catch (e) {}
+  return file.lastModified ? new Date(file.lastModified).getMonth() : 0;
+}
+
+/* ========= 读照片：先只留小图，大图要用到才读（照片很多手机也撑得住） ========= */
+async function decode(file) {
+  try { return await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch (e) {
+    return await new Promise((res, rej) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad")); };
+      img.src = url;
+    });
+  }
+}
+async function shrink(src, maxSide) {
+  const s = Math.min(1, maxSide / Math.max(src.width, src.height));
+  const cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(src.width * s)); cv.height = Math.max(1, Math.round(src.height * s));
+  cv.getContext("2d").drawImage(src, 0, 0, cv.width, cv.height);
+  try { return await createImageBitmap(cv); } catch (e) { return cv; }
+}
+async function loadFile(file) {
+  const bmp = await decode(file);
+  const w = bmp.width, h = bmp.height;
+  const small = await shrink(bmp, 300);
+  if (bmp.close) bmp.close();
+  return { id: ++uid, file, small, w, h };
+}
+const FULL = new Map();          // 最近用到的大图（最多 10 张）
+function ensureFull(p) {
+  if (FULL.has(p.id)) { const v = FULL.get(p.id); FULL.delete(p.id); FULL.set(p.id, v); return v.ready; }
+  const v = { img: null };
+  v.ready = (async () => { try { const b = await decode(p.file); v.img = await shrink(b, 1300); if (b.close) b.close(); } catch (e) { v.img = p.small; v.isSmall = true; } })();
+  FULL.set(p.id, v);
+  while (FULL.size > 10) { const [k, old] = FULL.entries().next().value; if (old.img && old.img.close && !old.isSmall) old.img.close(); FULL.delete(k); }
+  return v.ready;
+}
+const fullOf = (p) => { const v = FULL.get(p.id); return v && v.img ? v.img : p.small; };
+const countAll = () => months.reduce((a, m) => a + m.length, 0);
+
+async function addFiles(files, month) {
+  const list = [...files].filter(f => !f.type || f.type.startsWith("image/"));
+  if (!list.length) return;
+  let bad = 0, full = 0, k = 0;
+  for (const f of list) {
+    k++; setMsg(`读照片中… ${k} / ${list.length}`);
+    if (countAll() >= MAX_ALL) { full++; continue; }
+    const m = month == null ? await photoMonth(f) : month;
+    try { months[m].push(await loadFile(f)); } catch (e) { bad++; }
+    if (k % 6 === 0 || k === list.length) renderMonths();
+  }
+  renderMonths();
+  if (full) setMsg(`最多 ${MAX_ALL} 张，多的 ${full} 张没放进去`, true);
+  else if (bad) setMsg(`有 ${bad} 张读不到，跳过了（iPhone 的 HEIC 请用 Safari 选）`, true);
+  refresh(!!(full || bad));
+}
+
+/* ========= 12 个月的格子 ========= */
+let pickMonth = null;
+function renderMonths() {
+  const box = $("months"); box.innerHTML = "";
+  months.forEach((list, m) => {
+    const d = document.createElement("div"); d.className = "mo" + (list.length ? " has" : "");
+    d.innerHTML = `<div class="hd"><span class="nm">${ZH[m]}</span><span class="en">${EN[m].slice(0, 3)}</span><span class="ct">${list.length ? list.length + " 张" : "跳过"}</span><button class="add">＋ 加照片</button></div><div class="strip"></div>`;
+    d.querySelector(".add").onclick = () => { pickMonth = m; $("fileOne").click(); };
+    const strip = d.querySelector(".strip");
+    list.forEach((p, i) => {
+      const t = document.createElement("div"); t.className = "th";
+      const cv = document.createElement("canvas"); cv.width = 120; cv.height = 160;
+      drawCover(cv.getContext("2d"), p.small, 0, 0, 120, 160, 1, .3);
+      t.appendChild(cv);
+      const sel = document.createElement("select"); sel.setAttribute("aria-label", "换月份");
+      ZH.forEach((z, k) => { const o = document.createElement("option"); o.value = k; o.textContent = z; if (k === m) o.selected = true; sel.appendChild(o); });
+      sel.onchange = () => { list.splice(i, 1); months[+sel.value].push(p); renderMonths(); refresh(); };
+      t.appendChild(sel);
+      t.insertAdjacentHTML("beforeend", `<div class="ctl"><button data-a="l" aria-label="往前">←</button><button class="x" data-a="x" aria-label="拿掉">✕</button><button data-a="r" aria-label="往后">→</button></div>`);
+      t.querySelectorAll("button").forEach(b => b.onclick = () => {
+        const a = b.dataset.a;
+        if (a === "x") list.splice(i, 1);
+        else { const j = a === "l" ? i - 1 : i + 1; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; }
+        renderMonths(); refresh();
+      });
+      strip.appendChild(t);
+    });
+    box.appendChild(d);
+  });
+}
+
+/* ========= 时间轴（全部是模板，使用者不用设定） ========= */
+const T_WALL = 3.6, T_CARD = 1.1, T_OUT = 4.4, ROW_H = 230, ROW_GAP = 14;
+let TL = null;
+function buildTimeline() {
+  const n = countAll();
+  const D = clamp(48 / Math.max(n, 1), 0.2, 1.3);    // 照片越多每张越快，最快 0.2 秒一张
+  const segs = []; let t = T_WALL;
+  months.forEach((list, m) => {
+    if (!list.length) return;
+    segs.push({ type: "card", m, t0: t, t1: t + T_CARD }); t += T_CARD;
+    segs.push({ type: "photos", m, list, D, t0: t, t1: t + list.length * D }); t += list.length * D;
+  });
+  segs.push({ type: "out", t0: t, t1: t + T_OUT }); t += T_OUT;
+  const all = []; months.forEach(l => l.forEach(p => all.push(p)));
+  // 照片墙：一排一排，照片照原本的直／横比例（不裁），打乱顺序
+  const rows = [], N = all.length;
+  if (N) {
+    let k = 0; const order = []; for (let i = 0; i < N; i++) order.push(i);
+    for (let i = N - 1; i > 0; i--) { const j = Math.floor(rand(i * 17 + 3) * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    const nRows = Math.ceil(H * 1.35 / (ROW_H + ROW_GAP)) + 1, rowW = W * 1.45;
+    for (let r = 0; r < nRows; r++) {
+      let x = -rand(r * 7 + 1) * 160; const tiles = [];
+      while (x < rowW) { const p = all[order[k++ % N]], w = clamp(ROW_H * p.w / p.h, ROW_H * .5, ROW_H * 1.9); tiles.push({ p, x, w }); x += w + ROW_GAP; }
+      rows.push({ tiles, w: x });
+    }
+  }
+  TL = { segs, total: t, D, all, rows, used: months.filter(l => l.length).length };
+}
+const total = () => (TL ? TL.total : 0);
+function segAt(t) { return TL.segs.find(s => t < s.t1) || TL.segs[TL.segs.length - 1]; }
+/* 做每一格之前，先把会用到的大图读好 */
+function prepareFrame(t) {
+  if (!TL || t < T_WALL - .6) return Promise.resolve();
+  const need = [];
+  for (const s of TL.segs) {
+    if (s.type !== "photos" || s.t1 < t - 1 || s.t0 > t + 1.2) continue;
+    const i = clamp(Math.floor((t - s.t0) / s.D), 0, s.list.length - 1);
+    for (let k = Math.max(0, i - 2); k <= Math.min(s.list.length - 1, i + 2); k++) need.push(ensureFull(s.list[k]));
+  }
+  return Promise.all(need);
+}
+
+/* ========= 画图 ========= */
+function drawCover(ctx, img, x, y, w, h, zoom, oy = 0) {
+  const iw = img.width, ih = img.height, s = Math.max(w / iw, h / ih) * zoom;
+  const dw = iw * s, dh = ih * s;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2 + oy * (dh - h) / 2, dw, dh);
+}
+function bg(ctx, glow = .05) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, TH.top); g.addColorStop(.6, TH.mid); g.addColorStop(1, TH.bot);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const r = ctx.createRadialGradient(W / 2, H * .42, 40, W / 2, H * .42, 950);
+  r.addColorStop(0, `rgba(255,255,255,${glow})`); r.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+}
+function shadowOn(ctx, blur = 24, a = .45) { ctx.shadowColor = `rgba(0,0,0,${a})`; ctx.shadowBlur = blur; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 8; }
+/* 拉开字距、置中写字（Safari 没有 letterSpacing，自己一个字一个字排） */
+function spaced(ctx, txt, x, y, gap) {
+  const ch = [...txt], ws = ch.map(c => ctx.measureText(c).width);
+  let cx = x - (ws.reduce((a, b) => a + b, 0) + gap * (ch.length - 1)) / 2;
+  const al = ctx.textAlign; ctx.textAlign = "left";
+  ch.forEach((c, i) => { ctx.fillText(c, cx, y); cx += ws[i] + gap; });
+  ctx.textAlign = al;
+}
+/* 开头标题：「2026」照 v2 的大小和字距；「我的年度回顾」小一点，左右刚好对齐「2026」的宽度 */
+function titleBlock(ctx, x, y) {
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = WHITE; ctx.font = FONT(300); ctx.fillText(YEAR, x, y);
+  const my = ctx.measureText(YEAR);                       // 用字真正的笔画边缘来对齐，不是字框
+  const yL = x - (my.actualBoundingBoxLeft || my.width / 2), yR = x + (my.actualBoundingBoxRight || my.width / 2);
+  ctx.font = FONT(50, 700); ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.textAlign = "left";
+  const ch = [...("我的年度回顾")], ws = ch.map(c => ctx.measureText(c).width), n = ch.length;
+  const m0 = ctx.measureText(ch[0]), mN = ctx.measureText(ch[n - 1]);
+  const inkL = -(m0.actualBoundingBoxLeft || 0), inkR = (mN.actualBoundingBoxRight || ws[n - 1]);
+  let cx = yL - inkL;
+  const before = ws.slice(0, n - 1).reduce((a, b) => a + b, 0);
+  const gap = Math.max(0, (yR - inkR - cx - before) / (n - 1));
+  ch.forEach((c, i) => { ctx.fillText(c, cx, y + 195); cx += ws[i] + gap; });
+  ctx.textAlign = "center";
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+/* 开头：照片墙＋大字 2026，再拉进去 */
+function wall(ctx, t) {
+  bg(ctx, .03);
+  const pull = easeIn((t - 2.5) / 1.1), zoom = lerp(1.0 + .06 * clamp(t / 2.5, 0, 1), 7, pull);
+  const rows = TL.rows, totalH = rows.length * (ROW_H + ROW_GAP);
+  ctx.save();
+  ctx.translate(W / 2, H / 2); ctx.rotate(-.06 * (1 - pull)); ctx.scale(zoom, zoom);
+  ctx.translate(0, -totalH / 2 - t * 16 * (1 - pull));
+  rows.forEach((row, r) => {
+    const y = r * (ROW_H + ROW_GAP), drift = (r % 2 ? -1 : 1) * t * 12 * (1 - pull);
+    row.tiles.forEach((tl, c) => {
+      const x = tl.x - W * .72 + drift, cx = x + tl.w / 2, cy = y + ROW_H / 2;
+      const d = Math.hypot(cx / 260, (cy - totalH / 2) / 260), a = easeOut((t - d * .08) / .5);
+      if (a <= 0) return;
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); const s = .72 + .28 * a; ctx.scale(s, s);
+      ctx.fillStyle = FRAME; rr(ctx, -tl.w / 2, -ROW_H / 2, tl.w, ROW_H, 12); ctx.fill();
+      ctx.save(); rr(ctx, -tl.w / 2 + 6, -ROW_H / 2 + 6, tl.w - 12, ROW_H - 12, 8); ctx.clip();
+      drawCover(ctx, tl.p.small, -tl.w / 2 + 6, -ROW_H / 2 + 6, tl.w - 12, ROW_H - 12, 1, .2); ctx.restore();
+      ctx.restore();
+    });
+  });
+  ctx.restore();
+  const v = ctx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, 860);
+  v.addColorStop(0, rgba(TH.bot, .8 * (1 - pull))); v.addColorStop(1, rgba(TH.bot, .28 * (1 - pull)));
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  const ta = easeBack((t - .35) / .7), out = 1 - easeIn((t - 2.6) / .5);
+  if (ta > 0 && out > 0) {
+    ctx.save(); ctx.globalAlpha = clamp((t - .35) / .3, 0, 1) * out;
+    ctx.translate(W / 2, H / 2 - 40); const sc = (.6 + .4 * ta) * (1 + .5 * (1 - out)); ctx.scale(sc, sc);
+    ctx.textBaseline = "middle"; shadowOn(ctx, 36, .6);
+    titleBlock(ctx, 0, 0);
+    ctx.restore();
+  }
+  const fl = clamp((t - (T_WALL - .35)) / .35, 0, 1);
+  if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${fl * .9})`; ctx.fillRect(0, 0, W, H); }
+}
+
+/* 月份字卡 */
+function monthCard(ctx, m, lt) {
+  bg(ctx, .06);
+  const a = easeOut(lt / .45), out = easeIn((lt - (T_CARD - .25)) / .25);
+  ctx.save(); ctx.globalAlpha = 1 - out;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = FONT(620); ctx.fillStyle = `rgba(255,255,255,${.05 * a})`;
+  ctx.fillText(String(m + 1).padStart(2, "0"), W / 2, H / 2 - 30);
+  ctx.translate(0, (1 - a) * 70);
+  shadowOn(ctx, 26, .45);
+  ctx.fillStyle = WHITE; ctx.font = FONT(ZH[m].length > 2 ? 190 : 220); ctx.fillText(ZH[m], W / 2, H / 2 - 60);
+  ctx.shadowColor = "transparent";
+  const lw = 240 * easeOut((lt - .15) / .45); ctx.fillStyle = WHITE; ctx.fillRect(W / 2 - lw / 2, H / 2 + 80, lw, 6);
+  ctx.globalAlpha = (1 - out) * clamp((lt - .2) / .3, 0, 1);
+  ctx.font = FONT(44, 700); ctx.fillStyle = "rgba(255,255,255,.85)"; spaced(ctx, EN[m], W / 2, H / 2 + 160, 14);
+  ctx.restore();
+  if (out > 0) { ctx.fillStyle = rgba(TH.bot, out); ctx.fillRect(0, 0, W, H); }
+}
+
+/* 一个月的照片：一张张飞进来叠上去；直的照直的、横的照横的，不裁 */
+function photoCard(ctx, p, seed, prog, dim, m, idx, n, travel) {
+  const maxW = 880, maxH = 1110, s = Math.min(maxW / p.w, maxH / p.h);
+  const pw = p.w * s, ph = p.h * s, B = 20, BB = 88, fw = pw + B * 2, fh = ph + B + BB;
+  const rot = (rand(seed) - .5) * .1, dx = (rand(seed + 9) - .5) * 70, dy = (rand(seed + 4) - .5) * 50;
+  const e = easeBack(prog), from = rand(seed + 2) > .5 ? 1 : -1;
+  const x = W / 2 + dx + (1 - e) * travel * from, y = H / 2 - 10 + dy + (1 - e) * travel * .5;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot + (1 - e) * .3 * from);
+  ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 26;
+  ctx.fillStyle = FRAME; ctx.fillRect(-fw / 2, -fh / 2, fw, fh); ctx.shadowColor = "transparent";
+  const img = fullOf(p), z = 1 + .04 * clamp(prog / 3, 0, 1);
+  ctx.save(); ctx.beginPath(); ctx.rect(-pw / 2, -fh / 2 + B, pw, ph); ctx.clip();
+  ctx.drawImage(img, -pw / 2 * z, -fh / 2 + B - ph * (z - 1) / 2, pw * z, ph * z);
+  ctx.restore();
+  ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = FONT(42); ctx.fillStyle = INK;
+  ctx.fillText(ZH[m], -fw / 2 + B + 4, fh / 2 - BB / 2);
+  ctx.textAlign = "right"; ctx.font = FONT(32, 700); ctx.fillStyle = "rgba(30,31,36,.45)";
+  ctx.fillText(`${idx + 1} / ${n}`, fw / 2 - B - 4, fh / 2 - BB / 2);
+  if (dim) { ctx.fillStyle = rgba(TH.bot, dim); ctx.fillRect(-fw / 2, -fh / 2, fw, fh); }
+  ctx.restore();
+}
+function monthPhotos(ctx, seg, lt) {
+  bg(ctx, .05);
+  const { list, D, m } = seg, n = list.length, i = clamp(Math.floor(lt / D), 0, n - 1);
+  const travel = lerp(260, 760, clamp((D - .2) / .8, 0, 1)), dur = Math.min(.5, D * .55);
+  for (let k = Math.max(0, i - 2); k <= i; k++) {
+    const prog = (lt - k * D) / dur;
+    photoCard(ctx, list[k], m * 31 + k, k === i ? prog : 9, k === i ? 0 : .3 * (i - k), m, k, n, travel);
+  }
+  ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = FONT(40, 700);
+  const tag = `${YEAR} · ${ZH[m]}`, w = ctx.measureText(tag).width + 48;
+  ctx.fillStyle = "rgba(255,255,255,.14)"; rr(ctx, 120, 200, w, 72, 36); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = WHITE; ctx.fillText(tag, 144, 237);
+  for (let k = 0; k < 12; k++) {
+    const x = W / 2 - 11 * 28 + k * 56, on = k === m, has = months[k].length > 0;
+    ctx.fillStyle = on ? WHITE : has ? "rgba(255,255,255,.45)" : "rgba(255,255,255,.14)";
+    ctx.beginPath(); ctx.arc(x, 1640, on ? 11 : 7, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+/* 结尾：「再见 2026」慢慢往上飘、淡掉；「你好 2027」在前面爆上来 */
+/* 结尾：「再见 2026」慢慢淡到约 13%、往上移一点挂着；「你好 2027」在原本的位置慢慢浮现，叠在前面 */
+function outro(ctx, lt) {
+  bg(ctx, .07);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const Y = 960, inA = easeOut(lt / .5), fade = easeInOut((lt - .8) / 1.4);
+  ctx.save(); ctx.globalAlpha = inA * lerp(1, .13, fade); shadowOn(ctx, 20, .35 * (1 - fade));
+  ctx.font = FONT(120); ctx.fillStyle = WHITE; ctx.fillText(`再见 ${YEAR}`, W / 2, Y - 72 * fade);
+  ctx.restore();
+  const hi = easeInOut((lt - 1.5) / 1.2);
+  if (hi > 0) {
+    ctx.save(); ctx.globalAlpha = hi; shadowOn(ctx, 30, .5);
+    ctx.font = FONT(150); ctx.fillStyle = WHITE; ctx.fillText(`你好 ${+YEAR + 1}`, W / 2, Y + 22 * (1 - hi));
+    ctx.restore();
+  }
+  ctx.globalAlpha = easeInOut((lt - 2.6) / .6);
+  ctx.font = FONT(44, 700); ctx.fillStyle = "rgba(255,255,255,.78)";
+  ctx.fillText(`${TL.used} 个月 · ${TL.all.length} 张照片`, W / 2, 1150);
+  ctx.globalAlpha = 1;
+  if (lt > T_OUT - .4) { ctx.fillStyle = rgba(TH.bot, easeIn((lt - (T_OUT - .4)) / .4)); ctx.fillRect(0, 0, W, H); }
+}
+function credit(ctx) {
+  ctx.save(); ctx.globalAlpha = .32; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+  ctx.font = FONT(26, 600); ctx.fillStyle = WHITE; ctx.fillText("made by @genai.jeffrey", W - 26, H - 22);
+  ctx.restore();
+}
+
+function drawFrame(ctx, t) {
+  ctx.save(); ctx.globalAlpha = 1;
+  if (!TL || !TL.all.length) {
+    bg(ctx); ctx.textAlign = "center"; ctx.textBaseline = "middle"; shadowOn(ctx);
+    ctx.translate(W / 2, H / 2 - 40); titleBlock(ctx, 0, 0); ctx.restore(); return;
+  }
+  if (t < T_WALL) { wall(ctx, t); ctx.restore(); return; }
+  const seg = segAt(t), lt = t - seg.t0;
+  if (seg.type === "card") {
+    monthCard(ctx, seg.m, lt);
+    if (seg.t0 === T_WALL && lt < .35) { ctx.fillStyle = `rgba(255,255,255,${.9 * (1 - lt / .35)})`; ctx.fillRect(0, 0, W, H); }
+  } else if (seg.type === "photos") monthPhotos(ctx, seg, lt);
+  else outro(ctx, lt);
+  credit(ctx);
+  ctx.restore();
+}
+
+/* ========= 预览 ========= */
+const pv = $("pv"), pctx = pv.getContext("2d");
+let raf = 0, playing = false;
+function drawPreviewAt(t) { pctx.setTransform(pv.width / W, 0, 0, pv.height / H, 0, 0); drawFrame(pctx, t); }
+function stopPlay() { playing = false; cancelAnimationFrame(raf); $("play").textContent = "▶ 预览"; }
+$("play").onclick = () => {
+  if (playing) { stopPlay(); return; }
+  playing = true; $("play").textContent = "■ 停"; const st = performance.now(), T = total();
+  const loop = (now) => { if (!playing) return; const t = (now - st) / 1000; if (t > T) { stopPlay(); drawPreviewAt(1.4); return; } prepareFrame(t + .3); drawPreviewAt(t); raf = requestAnimationFrame(loop); };
+  raf = requestAnimationFrame(loop);
+};
+let busy = false;
+function setMsg(t, err) { const m = $("msg"); m.textContent = t; m.classList.toggle("err", !!err); }
+function setBar(p) { $("barI").style.width = (p * 100).toFixed(1) + "%"; }
+function refresh(keepMsg) {
+  buildTimeline();
+  const has = countAll() > 0;
+  ["play", "exp"].forEach(id => $(id).disabled = !has || busy);
+  $("mbar").classList.toggle("show", has && !busy);
+  if (!has) setMsg("先放几张照片");
+  else if (!busy && !keepMsg) setMsg(`${TL.used} 个月 · ${countAll()} 张 · 影片约 ${Math.round(total())} 秒`);
+  stopPlay(); drawPreviewAt(1.4);
+}
+
+/* ========= 做影片（WebCodecs H.264 ＋ 自己写的 MP4 封装） ========= */
+async function pickCodec() {
+  const base = { width: W, height: H, bitrate: 10_000_000, framerate: FPS, avc: { format: "avc" } };
+  for (const codec of ["avc1.640028", "avc1.4d0028", "avc1.42e028", "avc1.640032", "avc1.4d0032"]) {
+    for (const hw of ["no-preference", "prefer-software"]) {
+      const cfg = { ...base, codec, hardwareAcceleration: hw };
+      try { const s = await VideoEncoder.isConfigSupported(cfg); if (s.supported) return cfg; } catch (e) {}
+    }
+  }
+  return null;
+}
+
+async function exportWebCodecs(cfg, onProg) {
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d", { alpha: false });
+  const chunks = []; let desc = null, err = null;
+  const enc = new VideoEncoder({
+    output: (chunk, meta) => {
+      if (meta && meta.decoderConfig && meta.decoderConfig.description && !desc) desc = new Uint8Array(meta.decoderConfig.description.buffer ? meta.decoderConfig.description.buffer.slice(meta.decoderConfig.description.byteOffset || 0, (meta.decoderConfig.description.byteOffset || 0) + meta.decoderConfig.description.byteLength) : meta.decoderConfig.description);
+      const d = new Uint8Array(chunk.byteLength); chunk.copyTo(d);
+      chunks.push({ data: d, key: chunk.type === "key", ts: chunk.timestamp });
+    },
+    error: (e) => { err = e; }
+  });
+  enc.configure(cfg);
+  const N = Math.round(total() * FPS);
+  for (let f = 0; f < N; f++) {
+    if (err) throw err;
+    await prepareFrame(f / FPS);
+    drawFrame(ctx, f / FPS);
+    const vf = new VideoFrame(cv, { timestamp: Math.round(f * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    enc.encode(vf, { keyFrame: f % (FPS * 2) === 0 });
+    vf.close();
+    while (enc.encodeQueueSize > 5) await sleep(4);
+    if (f % 3 === 0) { onProg(f / N); await sleep(0); }
+  }
+  await enc.flush(); enc.close();
+  if (err) throw err;
+  if (!desc) throw new Error("编码器没有给出 avcC");
+  return muxMP4(chunks, desc, W, H, FPS);
+}
+
+/* ---- 自己写的 MP4 封装（H.264，一条影片轨，moov 放前面） ---- */
+function muxMP4(chunks, avcC, w, h, fps) {
+  const TS = fps * 1000, DT = 1000, n = chunks.length;
+  const u8 = (v) => [v & 255], u16 = (v) => [(v >> 8) & 255, v & 255], u32 = (v) => [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255];
+  const str = (s) => [...s].map(c => c.charCodeAt(0));
+  const cat = (parts) => { let len = 0; parts.forEach(p => len += p.length); const o = new Uint8Array(len); let k = 0; parts.forEach(p => { o.set(p, k); k += p.length; }); return o; };
+  const box = (type, ...ps) => { const body = cat(ps.map(p => p instanceof Uint8Array ? p : Uint8Array.from(p))); return cat([Uint8Array.from([...u32(body.length + 8), ...str(type)]), body]); };
+  const full = (type, v, flags, ...ps) => box(type, [v, ...u32(flags).slice(1)], ...ps);
+  const matrix = [...u32(0x10000), ...u32(0), ...u32(0), ...u32(0), ...u32(0x10000), ...u32(0), ...u32(0), ...u32(0), ...u32(0x40000000)];
+  // 时间：解码顺序 dts、显示 pts（处理有 B 帧的情况）
+  const dts = chunks.map((c, i) => i * DT), pts = chunks.map(c => Math.round(c.ts * TS / 1e6));
+  let shift = 0; for (let i = 0; i < n; i++) shift = Math.max(shift, dts[i] - pts[i]);
+  const offs = chunks.map((c, i) => pts[i] + shift - dts[i]);
+  const needCtts = offs.some(o => o !== 0);
+  const durTS = n * DT, durMs = Math.round(n * 1000 / fps);
+  const sizes = chunks.map(c => c.data.length), mdatLen = sizes.reduce((a, b) => a + b, 0);
+  const ftyp = box("ftyp", str("isom"), u32(512), str("isom"), str("iso2"), str("avc1"), str("mp41"));
+  const build = (chunkOff) => {
+    const avc1 = box("avc1", new Array(6).fill(0), u16(1), u16(0), u16(0), u32(0), u32(0), u32(0), u16(w), u16(h), u32(0x480000), u32(0x480000), u32(0), u16(1), new Array(32).fill(0), u16(0x18), u16(0xffff),
+      box("avcC", avcC), box("colr", str("nclx"), u16(1), u16(1), u16(1), [0]), box("pasp", u32(1), u32(1)));
+    const stsd = full("stsd", 0, 0, u32(1), avc1);
+    const stts = full("stts", 0, 0, u32(1), u32(n), u32(DT));
+    const keys = []; chunks.forEach((c, i) => { if (c.key) keys.push(...u32(i + 1)); });
+    const stss = full("stss", 0, 0, u32(keys.length / 4), keys);
+    let ctts = new Uint8Array(0);
+    if (needCtts) { const e = []; let cnt = 0; for (let i = 0; i < n; i++) { if (i && offs[i] === offs[i - 1]) { cnt++; continue; } if (i) e.push(...u32(cnt), ...u32(offs[i - 1])); cnt = 1; } e.push(...u32(cnt), ...u32(offs[n - 1])); ctts = full("ctts", 0, 0, u32(e.length / 8), e); }
+    const stsc = full("stsc", 0, 0, u32(1), u32(1), u32(n), u32(1));
+    const szs = []; sizes.forEach(s => szs.push(...u32(s)));
+    const stsz = full("stsz", 0, 0, u32(0), u32(n), szs);
+    const stco = full("stco", 0, 0, u32(1), u32(chunkOff));
+    const stbl = box("stbl", stsd, stts, ctts, stss, stsc, stsz, stco);
+    const dinf = box("dinf", full("dref", 0, 0, u32(1), full("url ", 0, 1)));
+    const minf = box("minf", full("vmhd", 0, 1, u16(0), u16(0), u16(0), u16(0)), dinf, stbl);
+    const mdia = box("mdia", full("mdhd", 0, 0, u32(0), u32(0), u32(TS), u32(durTS), u16(0x55c4), u16(0)),
+      full("hdlr", 0, 0, u32(0), str("vide"), u32(0), u32(0), u32(0), str("VideoHandler"), [0]), minf);
+    const edts = shift ? box("edts", full("elst", 0, 0, u32(1), u32(durMs), u32(shift), u16(1), u16(0))) : new Uint8Array(0);
+    const tkhd = full("tkhd", 0, 3, u32(0), u32(0), u32(1), u32(0), u32(durMs), u32(0), u32(0), u16(0), u16(0), u16(0), u16(0), matrix, u32(w << 16), u32(h << 16));
+    const trak = box("trak", tkhd, edts, mdia);
+    const mvhd = full("mvhd", 0, 0, u32(0), u32(0), u32(1000), u32(durMs), u32(0x10000), u16(0x100), new Array(10).fill(0), matrix, new Array(24).fill(0), u32(2));
+    return box("moov", mvhd, trak);
+  };
+  const moovLen = build(0).length;
+  const moov = build(ftyp.length + moovLen + 8);
+  const mdatHdr = Uint8Array.from([...u32(mdatLen + 8), ...str("mdat")]);
+  return new Blob([ftyp, moov, mdatHdr, ...chunks.map(c => c.data)], { type: "video/mp4" });
+}
+
+/* ---- 备用：不支援 WebCodecs 的浏览器，用 MediaRecorder（要等影片长度那么久） ---- */
+async function exportRecorder(onProg) {
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const types = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+  const mime = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+  if (!mime) throw new Error("这个浏览器不能做影片，请用 Chrome 或 Safari 最新版");
+  const stream = cv.captureStream(FPS), rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 10_000_000 });
+  const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  drawFrame(ctx, 0); rec.start(200);
+  const T = total(), st = performance.now();
+  await new Promise(res => { const loop = () => { const t = (performance.now() - st) / 1000; prepareFrame(t + .3); drawFrame(ctx, Math.min(t, T)); onProg(t / T); if (t >= T) res(); else requestAnimationFrame(loop); }; requestAnimationFrame(loop); });
+  rec.stop(); await done;
+  return new Blob(parts, { type: mime.split(";")[0] });
+}
+
+
+
+let lastUrl = null;
+$("exp").onclick = async () => {
+  if (busy || !countAll()) return;
+  busy = true; refresh(); stopPlay(); $("done").classList.remove("show"); setBar(0);
+  try {
+    buildTimeline();
+    let blob, cfg = ("VideoEncoder" in window) ? await pickCodec() : null;
+    const st = performance.now();
+    if (cfg) { setMsg("做影片中… 请不要关掉这一页"); blob = await exportWebCodecs(cfg, p => { setBar(p); setMsg(`做影片中… ${Math.round(p * 100)}%`); }); }
+    else { setMsg("用备用方法做影片（要等影片那么长的时间）"); blob = await exportRecorder(p => { setBar(p); setMsg(`录影中… ${Math.round(p * 100)}%`); }); }
+    setBar(1);
+    const ext = blob.type.includes("webm") ? "webm" : "mp4", name = `我的${YEAR}年度回顾.${ext}`;
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(blob);
+    $("dl").href = lastUrl; $("dl").download = name; $("out").src = lastUrl;
+    const file = new File([blob], name, { type: blob.type });
+    $("share").hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
+    $("share").onclick = () => navigator.share({ files: [file] }).catch(() => {});
+    $("done").classList.add("show");
+    busy = false; refresh(true);
+    setMsg(`好了！${(blob.size / 1048576).toFixed(1)} MB，${total().toFixed(1)} 秒（用了 ${((performance.now() - st) / 1000).toFixed(0)} 秒做）`);
+    window.__lastExport = { size: blob.size, type: blob.type, seconds: total() };
+    if (!/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) $("dl").click();
+  } catch (e) {
+    console.error(e); setMsg("做不出来：" + (e && e.message ? e.message : e) + "。可以换 Chrome／Safari 最新版再试", true);
+  } finally { busy = false; ["play", "exp"].forEach(id => $(id).disabled = !countAll()); $("mbar").classList.toggle("show", countAll() > 0); }
+};
+
+/* ========= 介面 ========= */
+$("mexp").onclick = () => { document.querySelector(".side").scrollIntoView({ behavior: "smooth" }); $("exp").click(); };
+$("quick").onclick = () => $("fileAll").click();
+$("quick").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("fileAll").click(); } };
+["dragenter", "dragover"].forEach(ev => $("quick").addEventListener(ev, e => { e.preventDefault(); $("quick").classList.add("on"); }));
+["dragleave", "drop"].forEach(ev => $("quick").addEventListener(ev, e => { e.preventDefault(); $("quick").classList.remove("on"); }));
+$("quick").addEventListener("drop", e => addFiles(e.dataTransfer.files, null));
+$("fileAll").onchange = () => { addFiles($("fileAll").files, null); $("fileAll").value = ""; };
+$("fileOne").onchange = () => { addFiles($("fileOne").files, pickMonth); $("fileOne").value = ""; };
+renderMonths(); refresh();
+
+/* 测试用：网址加 ?demo=25 自动生成示范照片（数字＝张数） */
+async function demo(total) {
+  const files = [];
+  for (let i = 0; i < total; i++) {
+    let m = Math.floor(i * 12 / total); if (total >= 20 && (m === 3 || m === 8)) m++;
+    const kind = i % 3, cv = document.createElement("canvas"); cv.width = kind === 1 ? 1600 : 1200; cv.height = kind === 1 ? 1200 : 1600;
+    const x = cv.getContext("2d"), g = x.createLinearGradient(0, 0, cv.width, cv.height);
+    g.addColorStop(0, `hsl(${(m * 30 + i * 9) % 360},55%,58%)`); g.addColorStop(1, `hsl(${(m * 30 + 90) % 360},55%,26%)`);
+    x.fillStyle = g; x.fillRect(0, 0, cv.width, cv.height);
+    x.fillStyle = "rgba(255,255,255,.85)"; x.font = "900 180px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText(`${m + 1}月 #${i + 1}`, cv.width / 2, cv.height / 2);
+    const b = await new Promise(r => cv.toBlob(r, "image/jpeg", .85));
+    files.push(new File([b], `demo_${i + 1}.jpg`, { type: "image/jpeg", lastModified: new Date(2026, m, 10).getTime() }));
+  }
+  await addFiles(files, null);
+}
+const dq = +new URLSearchParams(location.search).get("demo");
+if (dq) demo(clamp(dq, 1, MAX_ALL));
+</script>
+</body>
+</html>
