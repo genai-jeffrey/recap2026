@@ -253,7 +253,7 @@ function renderMonths() {
 }
 
 /* ========= 时间轴（全部是模板，使用者不用设定） ========= */
-const T_WALL = 3.6, T_CARD = 1.1, T_OUT = 4.4, ROW_H = 230, ROW_GAP = 14;
+const T_WALL = 3.6, T_CARD = 1.1, T_OUT = 6.0, ROW_H = 230, ROW_GAP = 14;
 let TL = null;
 function buildTimeline() {
   const n = countAll();
@@ -432,22 +432,32 @@ function monthPhotos(ctx, seg, lt) {
   }
 }
 
-/* 结尾：「再见 2026」慢慢往上飘、淡掉；「你好 2027」在前面爆上来 */
-/* 结尾：「再见 2026」慢慢淡到约 13%、往上移一点挂着；「你好 2027」在原本的位置慢慢浮现，叠在前面 */
+/* 结尾：「再见 2026」先停住，再一边慢慢往上推、一边慢慢变淡（同时开始、同时结束，下半部先散）；
+   快推完时「你好 2027」才在原位慢慢浮现；最后才出张数 */
+const soft = (t) => { t = clamp(t, 0, 1); return .8 * t + .2 * t * t * (3 - 2 * t); };   // 接近匀速，两头只软一点点
+function outroCurve(lt) {
+  const u = soft((lt - 1) / 2), a = lerp(1, .12, u), d = .16 * Math.sin(Math.PI * u) + .04 * u;
+  return {
+    inA: easeOut(lt / .4), u, up: 100 * u, a,                              // a＝整行平均透明度，up＝往上推了多少
+    top: clamp(a + d, 0, 1), bot: clamp(a - d, 0, 1),                      // 字的上缘、下缘透明度
+    hi: soft((lt - 2.7) / 1.2), cnt: soft((lt - 3.9) / .5)
+  };
+}
 function outro(ctx, lt) {
   bg(ctx, .07);
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  const Y = 960, inA = easeOut(lt / .5), fade = easeInOut((lt - .8) / 1.4);
-  ctx.save(); ctx.globalAlpha = inA * lerp(1, .13, fade); shadowOn(ctx, 20, .35 * (1 - fade));
-  ctx.font = FONT(120); ctx.fillStyle = WHITE; ctx.fillText(`再见 ${YEAR}`, W / 2, Y - 72 * fade);
+  const Y = 960, c = outroCurve(lt), y = Y - c.up;
+  ctx.save(); ctx.globalAlpha = c.inA; shadowOn(ctx, 20, .35 * (1 - c.u));
+  const g = ctx.createLinearGradient(0, y - 60, 0, y + 60);
+  g.addColorStop(0, `rgba(255,255,255,${c.top})`); g.addColorStop(1, `rgba(255,255,255,${c.bot})`);
+  ctx.font = FONT(120); ctx.fillStyle = g; ctx.fillText(`再见 ${YEAR}`, W / 2, y);
   ctx.restore();
-  const hi = easeInOut((lt - 1.5) / 1.2);
-  if (hi > 0) {
-    ctx.save(); ctx.globalAlpha = hi; shadowOn(ctx, 30, .5);
-    ctx.font = FONT(150); ctx.fillStyle = WHITE; ctx.fillText(`你好 ${+YEAR + 1}`, W / 2, Y + 22 * (1 - hi));
+  if (c.hi > 0) {
+    ctx.save(); ctx.globalAlpha = c.hi; shadowOn(ctx, 30, .5);
+    ctx.font = FONT(150); ctx.fillStyle = WHITE; ctx.fillText(`你好 ${+YEAR + 1}`, W / 2, Y);
     ctx.restore();
   }
-  ctx.globalAlpha = easeInOut((lt - 2.6) / .6);
+  ctx.globalAlpha = c.cnt;
   ctx.font = FONT(44, 700); ctx.fillStyle = "rgba(255,255,255,.78)";
   ctx.fillText(`${TL.used} 个月 · ${TL.all.length} 张照片`, W / 2, 1150);
   ctx.globalAlpha = 1;
@@ -512,26 +522,33 @@ async function pickCodec() {
   return null;
 }
 
-async function exportWebCodecs(cfg, onProg) {
+/* 结尾换一个新的编码器：前面的照片会把编码器的资料额度用光，慢慢变淡的字就会碎成一块块。
+   split＝false 是保险：万一两段的编码资料（avcC）不一样，就整条用一个编码器重做 */
+async function exportWebCodecs(cfg, onProg, split = true) {
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
   const ctx = cv.getContext("2d", { alpha: false });
-  const chunks = []; let desc = null, err = null;
-  const enc = new VideoEncoder({
+  const chunks = []; let desc = null, err = null, mixed = false;
+  const make = () => { const e = new VideoEncoder({
     output: (chunk, meta) => {
-      if (meta && meta.decoderConfig && meta.decoderConfig.description && !desc) desc = new Uint8Array(meta.decoderConfig.description.buffer ? meta.decoderConfig.description.buffer.slice(meta.decoderConfig.description.byteOffset || 0, (meta.decoderConfig.description.byteOffset || 0) + meta.decoderConfig.description.byteLength) : meta.decoderConfig.description);
+      const dd = meta && meta.decoderConfig && meta.decoderConfig.description;
+      if (dd) {
+        const u = dd.buffer ? new Uint8Array(dd.buffer.slice(dd.byteOffset, dd.byteOffset + dd.byteLength)) : new Uint8Array(dd.slice(0));
+        if (!desc) desc = u; else if (u.length !== desc.length || u.some((v, k) => v !== desc[k])) mixed = true;
+      }
       const d = new Uint8Array(chunk.byteLength); chunk.copyTo(d);
       chunks.push({ data: d, key: chunk.type === "key", ts: chunk.timestamp });
     },
     error: (e) => { err = e; }
-  });
-  enc.configure(cfg);
-  const N = Math.round(total() * FPS);
+  }); e.configure(cfg); return e; };
+  let enc = make();
+  const N = Math.round(total() * FPS), outF = Math.round((total() - T_OUT) * FPS);
   for (let f = 0; f < N; f++) {
     if (err) throw err;
+    if (split && f === outF) { await enc.flush(); enc.close(); enc = make(); }
     await prepareFrame(f / FPS);
     drawFrame(ctx, f / FPS);
     const vf = new VideoFrame(cv, { timestamp: Math.round(f * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
-    enc.encode(vf, { keyFrame: f % (FPS * 2) === 0 });
+    enc.encode(vf, { keyFrame: split && f >= outF ? f === outF : f % (FPS * 2) === 0 });
     vf.close();
     while (enc.encodeQueueSize > 5) await sleep(4);
     if (f % 3 === 0) { onProg(f / N); await sleep(0); }
@@ -539,6 +556,7 @@ async function exportWebCodecs(cfg, onProg) {
   await enc.flush(); enc.close();
   if (err) throw err;
   if (!desc) throw new Error("编码器没有给出 avcC");
+  if (mixed) return exportWebCodecs(cfg, onProg, false);
   return muxMP4(chunks, desc, W, H, FPS);
 }
 
