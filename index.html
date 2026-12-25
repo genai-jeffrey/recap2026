@@ -497,10 +497,11 @@ $("play").onclick = () => {
   const loop = (now) => { if (!playing) return; const t = (now - st) / 1000; if (t > T) { stopPlay(); drawPreviewAt(1.4); return; } prepareFrame(t + .3); drawPreviewAt(t); raf = requestAnimationFrame(loop); };
   raf = requestAnimationFrame(loop);
 };
-let busy = false;
+let busy = false, finished = false;   // finished：刚做好，底部固定按钮先收起；照片一改（refresh）就再出来
 function setMsg(t, err) { const m = $("msg"); m.textContent = t; m.classList.toggle("err", !!err); }
 function setBar(p) { $("barI").style.width = (p * 100).toFixed(1) + "%"; }
 function refresh(keepMsg) {
+  finished = false;
   buildTimeline();
   const has = countAll() > 0;
   ["play", "exp"].forEach(id => $(id).disabled = !has || busy);
@@ -627,9 +628,11 @@ async function exportRecorder(onProg) {
 
 
 let lastUrl = null;
+/* 手机：滑到进度条和讯息那里（按下去、做好、做不出来都用），不用自己找 */
+function slideToMsg() { if (matchMedia("(max-width:919px)").matches) $("msg").scrollIntoView({ behavior: "smooth", block: "center" }); }
 $("exp").onclick = async () => {
   if (busy || !countAll()) return;
-  busy = true; refresh(); stopPlay(); $("done").classList.remove("show"); setBar(0);
+  busy = true; refresh(); stopPlay(); $("done").classList.remove("show"); setBar(0); slideToMsg();
   try {
     buildTimeline();
     let blob, cfg = ("VideoEncoder" in window) ? await pickCodec() : null;
@@ -645,17 +648,18 @@ $("exp").onclick = async () => {
     $("share").hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
     $("share").onclick = () => navigator.share({ files: [file] }).catch(() => {});
     $("done").classList.add("show");
-    busy = false; refresh(true);
+    busy = false; refresh(true); finished = true;
     setMsg(`好了！${(blob.size / 1048576).toFixed(1)} MB，${total().toFixed(1)} 秒（用了 ${((performance.now() - st) / 1000).toFixed(0)} 秒做）`);
     window.__lastExport = { size: blob.size, type: blob.type, seconds: total() };
     if (!/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) $("dl").click();
   } catch (e) {
     console.error(e); setMsg("做不出来：" + (e && e.message ? e.message : e) + "。可以换 Chrome／Safari 最新版再试", true);
-  } finally { busy = false; ["play", "exp"].forEach(id => $(id).disabled = !countAll()); $("mbar").classList.toggle("show", countAll() > 0); }
+  } finally { busy = false; ["play", "exp"].forEach(id => $(id).disabled = !countAll()); $("mbar").classList.toggle("show", countAll() > 0 && !finished); }
+  slideToMsg();
 };
 
 /* ========= 介面 ========= */
-$("mexp").onclick = () => { document.querySelector(".side").scrollIntoView({ behavior: "smooth" }); $("exp").click(); };
+$("mexp").onclick = () => $("exp").click();
 $("quick").onclick = () => $("fileAll").click();
 $("quick").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("fileAll").click(); } };
 ["dragenter", "dragover"].forEach(ev => $("quick").addEventListener(ev, e => { e.preventDefault(); $("quick").classList.add("on"); }));
